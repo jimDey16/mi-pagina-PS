@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Interactivo</title>
+<style>
+  /* ====== RESET Y BASE ====== */
+  * {box-sizing:border-box; margin:0; padding:0;}
+  body {
+    font-family: Arial, sans-serif;
+    background:#1e1e1e;
+    color:white;
+    line-height:1.6;
+  }
+  h1,h2,h3 {font-weight:bold;}
+  a,button {font-family:inherit;}
+
+  /* ====== HERO ====== */
+  .hero {
+    position:relative;
+    width:100%;
+    height:60vh;
+    min-height:400px;
+    overflow:hidden;
+    margin-bottom:40px;
+    border-radius:15px;
+    border:5px solid transparent;
+    box-shadow:0 0 15px transparent;
+    transition:border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hero video.bg-video {
+    position:absolute;
+    top:50%;left:50%;
+    width:100%;height:100%;
+    object-fit:cover;
+    transform:translate(-50%,-50%);
+    z-index:1;
+  }
+  .hero .overlay {
+    position:relative;
+    z-index:2;
+    color:white;
+    text-align:center;
+    padding:20px;
+    background: rgba(0,0,0,0.4);
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero .overlay h1 { font-size:3rem; margin-bottom:10px; }
+  .hero .overlay p { font-size:1.2rem; margin-bottom:20px; max-width:600px; }
+  .hero .overlay button {
+    padding:12px 30px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+    transition:background 0.3s;
+  }
+  .hero .overlay button:hover { background:#e68900; }
+
+  /* ====== CONTENEDOR PRINCIPAL ====== */
+  .container {
+    max-width:1100px;
+    margin:0 auto 50px auto;
+    padding:0 20px;
+  }
+
+  .intro {
+    background:#2c2c2c;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .intro p { font-size:1.1rem; max-width:800px; margin:auto; }
+
+  /* ====== SECCIÓN PERSONAJES ====== */
+  .characters h2 {
+    text-align:center;
+    color:#ff9800;
+    margin-bottom:30px;
+    font-size:2rem;
+  }
+
+  .cards {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+  }
+
+  /* Cards base neutras */
+  .card {
+    background:#1e1e1e;
+    border:3px solid #1e1e1e;
+    border-radius:12px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    transition: transform 0.3s, background-color 0.3s, border 0.3s, box-shadow 0.3s;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .card img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-bottom:3px solid #1e1e1e;
+    transition: border-color 0.3s;
+  }
+  .card h3 {
+    margin:15px 0 5px;
+    font-size:1.2rem;
+  }
+  .card p {
+    margin:0 10px 15px;
+    font-size:0.95rem;
+  }
+  .more-info {
+    display:none;
+    font-size:0.9rem;
+    color:white;
+    padding:10px;
+    text-align:left;
+    background:rgba(0,0,0,0.3);
+  }
+  .card button {
+    background:white;
+    color:black;
+    border:none;
+    border-radius:6px;
+    padding:6px 12px;
+    margin:0 auto 15px auto;
+    cursor:pointer;
+    transition:opacity 0.3s;
+  }
+  .card button:hover { opacity:0.8; }
+
+  /* ====== COLORES EN HOVER SEGÚN PERSONAJE ====== */
+  .peter:hover { background:#ff0000; border-color:#0000ff; box-shadow:0 0 15px #0000ff; }
+  .peter:hover img { border-color:#0000ff; }
+
+  .mary:hover { background:#ff4d4d; border-color:#ff0000; box-shadow:0 0 15px #ff0000; }
+  .mary:hover img { border-color:#ff0000; }
+
+  .miles:hover { background:#000; border-color:#ff0000; box-shadow:0 0 15px #ff0000; }
+  .miles:hover img { border-color:#ff0000; }
+
+  .venom:hover { background:#111; border-color:#800080; box-shadow:0 0 15px #800080; }
+  .venom:hover img { border-color:#800080; }
+
+  @media(max-width:768px){
+    .hero .overlay h1 {font-size:2rem;}
+    .hero .overlay p {font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <video autoplay muted loop class="bg-video">
+    <source src="spiderman.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+  </video>
+  <div class="overlay">
+    <h1>Spider-Man</h1>
+    <p>Explora la ciudad y enfréntate a los villanos más peligrosos del universo Marvel.</p>
+    <button onclick="location.href='compra.html'">Comprar</button>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="container">
+  <div class="intro">
+    <p><strong>Marvel’s Spider-Man</strong> es un videojuego de acción y aventura desarrollado por Insomniac Games. Ponte en la piel de Peter Parker mientras proteges la ciudad de Nueva York enfrentando villanos icónicos.</p>
+  </div>
+
+  <!-- PERSONAJES -->
+  <div class="characters">
+    <h2>Personajes Principales</h2>
+    <div class="cards">
+      <div class="card peter">
+        <img src="https://i.imgur.com/p2n5Y7l.jpg" alt="Peter Parker">
+        <h3>Peter Parker</h3>
+        <p>El joven héroe que se convierte en Spider-Man.</p>
+        <button onclick="toggleInfo(this)">Más información</button>
+        <div class="more-info">
+          <p>Habilidades: Fuerza y agilidad sobrehumana, sentido arácnido, telarañas.</p>
+        </div>
+      </div>
+      <div class="card mary">
+        <img src="https://i.imgur.com/NlDh3l0.jpg" alt="Mary Jane">
+        <h3>Mary Jane</h3>
+        <p>Amiga cercana de Peter y periodista.</p>
+        <button onclick="toggleInfo(this)">Más información</button>
+        <div class="more-info">
+          <p>Habilidades: Investigación y comunicación.</p>
+        </div>
+      </div>
+      <div class="card miles">
+        <img src="https://i.imgur.com/5L9q6Fq.jpg" alt="Miles Morales">
+        <h3>Miles Morales</h3>
+        <p>Otro Spider-Man con habilidades similares.</p>
+        <button onclick="toggleInfo(this)">Más información</button>
+        <div class="more-info">
+          <p>Habilidades: Invisibilidad temporal, descargas eléctricas.</p>
+        </div>
+      </div>
+      <div class="card venom">
+        <img src="https://i.imgur.com/6lTxoZf.jpg" alt="Venom">
+        <h3>Venom</h3>
+        <p>Villano simbiótico con fuerza descomunal.</p>
+        <button onclick="toggleInfo(this)">Más información</button>
+        <div class="more-info">
+          <p>Habilidades: Fuerza y agilidad sobrehumana, regeneración rápida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleInfo(button) {
+  const info = button.nextElementSibling;
+  if(info.style.display === "block") {
+    info.style.display = "none";
+    button.textContent = "Más información";
+  } else {
+    info.style.display = "block";
+    button.textContent = "Cerrar";
+  }
+}
+
+// Cambiar borde y sombra del video según personaje
+const hero = document.querySelector('.hero');
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    if(card.classList.contains('peter')){
+      hero.style.borderColor = '#0000ff';
+      hero.style.boxShadow = '0 0 20px #0000ff';
+    }
+    if(card.classList.contains('mary')){
+      hero.style.borderColor = '#ff0000';
+      hero.style.boxShadow = '0 0 20px #ff0000';
+    }
+    if(card.classList.contains('miles')){
+      hero.style.borderColor = '#ff0000';
+      hero.style.boxShadow = '0 0 20px #ff0000';
+    }
+    if(card.classList.contains('venom')){
+      hero.style.borderColor = '#800080';
+      hero.style.boxShadow = '0 0 20px #800080';
+    }
+  });
+  card.addEventListener('mouseleave', () => { 
+    hero.style.borderColor = 'transparent';
+    hero.style.boxShadow = '0 0 15px transparent';
+  });
+});
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #1e1e1e;
+  min-height: 100vh;
+  position: relative;
+  color: white;
+}
+
+/* LOGIN */
+.login-container {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  width: 300px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.5s ease;
+  color: black;
+}
+.login-container.hide {
+  opacity: 0;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+.login-container h2 {
+  margin-bottom: 20px;
+}
+.login-container label {
+  display: block;
+  text-align: left;
+  margin: 5px 0 2px;
+}
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #0d47a1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.login-container button:hover {
+  background: #08306b;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.main-content.show {
+  display: block;
+  opacity: 1;
+}
+header {
+  background: #0d47a1;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header h1 {
+  font-size: 24px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+header button {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+header button:hover {
+  background: #cc0000;
+}
+
+.seccion {
+  transition: opacity 0.5s ease;
+}
+
+.hero {
+  background: url("https://i.imgur.com/rcL49sA.jpg") center/cover no-repeat;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.hero h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px black;
+}
+.hero button {
+  background: #ff9800;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hero button:hover {
+  background: #e68900;
+}
+
+.games {
+  padding: 40px 20px;
+  text-align: center;
+}
+.games h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.card {
+  width: 250px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.card h4 {
+  margin: 10px;
+  color: black;
+}
+
+footer {
+  background: #0d47a1;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 90%;
+  }
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav {
+    margin: 10px 0;
+  }
+}

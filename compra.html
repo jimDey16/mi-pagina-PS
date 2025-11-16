@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Compra Interactiva</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#1e1e1e; color:white; margin:0; padding:0; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; }
+  .container { width: 90%; max-width:600px; margin-top:50px; background:#2c2c2c; padding:20px; border-radius:12px; }
+  h2 { color:#ff9800; text-align:center; }
+  form { display:flex; flex-direction:column; }
+  input, button { padding:10px; margin:8px 0; border-radius:6px; border:none; font-size:16px; }
+  button { background:#ff9800; color:black; font-weight:bold; cursor:pointer; }
+  button:hover { background:#e68900; }
+  .factura { background:#1e1e1e; padding:15px; border-radius:8px; margin-top:20px; text-align:center; border:2px solid #ff9800; display:none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Compra Spider-Man</h2>
+  <form id="compraForm">
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="tarjeta" placeholder="Número de tarjeta" required>
+    <button type="submit">Finalizar Compra</button>
+  </form>
+
+  <div class="factura" id="factura">
+    <h2>Factura de Compra</h2>
+    <p id="cliente"></p>
+    <p>Producto: Spider-Man</p>
+    <p>Precio: $69.99</p>
+    <p>¡Gracias por tu compra!</p>
+    <button onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('compraForm');
+const factura = document.getElementById('factura');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const email = document.getElementById('email').value;
+  document.getElementById('cliente').textContent = `Cliente: ${nombre} (${email})`;
+  form.style.display = 'none'; // Oculta el formulario
+  factura.style.display = 'block'; // Muestra la factura
+});
+
+function volver(){
+  factura.style.display = 'none';
+  form.style.display = 'flex';
+  form.reset();
+}
+</script>
+
+</body>
+</html>

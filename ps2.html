@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayStation 2</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif;}
+body {
+  background:#1e1e1e;
+  color:white;
+  min-height:100vh;
+}
+
+/* --- HERO VIDEO --- */
+.hero {
+  position:relative;
+  width:100%;
+  height:500px;
+  overflow:hidden;
+}
+.hero video {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  min-width:100%; min-height:100%;
+  object-fit:cover;
+  z-index:1;
+}
+.hero .overlay {
+  position:relative;
+  z-index:2;
+  background:rgba(0,0,0,0.5);
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.hero .overlay h1 {
+  font-size:48px;
+  margin-bottom:15px;
+}
+.hero .overlay p {
+  max-width:700px;
+  font-size:18px;
+  margin-bottom:20px;
+}
+.hero .overlay button {
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+  background:#ff9800;
+  color:white;
+  cursor:pointer;
+}
+.hero .overlay button:hover {background:#e68900;}
+
+/* --- CARACTERÍSTICAS --- */
+.features {
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  padding:40px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+.feature {
+  display:flex;
+  flex-direction:row;
+  gap:20px;
+  align-items:center;
+  background:#2c2c2c;
+  padding:20px;
+  border-radius:12px;
+  transition:background 0.3s;
+}
+.feature:hover {
+  background:#3b3b3b;
+}
+.feature img {
+  width:300px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.feature-content {
+  flex:1;
+}
+.feature-content h2 {
+  font-size:26px;
+  margin-bottom:10px;
+}
+.feature-content button {
+  padding:8px 15px;
+  border:none;
+  background:#ff9800;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+.feature-content button:hover {background:#e68900;}
+.feature-content .desc {
+  display:none;
+  margin-top:10px;
+  font-size:16px;
+}
+
+/* --- COMPRAR --- */
+.buy {
+  text-align:center;
+  padding:40px 20px;
+}
+.buy button {
+  padding:15px 35px;
+  font-size:20px;
+  border:none;
+  border-radius:8px;
+  background:#ff4d4d;
+  color:white;
+  cursor:pointer;
+}
+.buy button:hover {background:#cc0000;}
+
+footer {
+  text-align:center;
+  padding:20px;
+  background:#0d47a1;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <video autoplay muted loop>
+    <source src="ps2.mp4" type="video/mp4">
+  </video>
+  <div class="overlay">
+    <h1>PlayStation 2</h1>
+    <p>Lanzada en 2000, la PS2 se convirtió en la consola más vendida de todos los tiempos. Con compatibilidad DVD, retrocompatibilidad y miles de juegos icónicos.</p>
+    <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Ver Características</button>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="feature">
+    <img src="https://i.imgur.com/0f3kEJG.jpg" alt="PS2 DVD">
+    <div class="feature-content">
+      <h2>Reproducción DVD</h2>
+      <button onclick="toggleDesc(this)">Ver más</button>
+      <p class="desc">La PS2 también funcionaba como reproductor de DVD, convirtiéndose en un centro multimedia en el hogar.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <img src="https://i.imgur.com/q5Fdugp.jpg" alt="PS2 Juegos">
+    <div class="feature-content">
+      <h2>Biblioteca enorme</h2>
+      <button onclick="toggleDesc(this)">Ver más</button>
+      <p class="desc">Más de 4000 juegos disponibles, desde clásicos de rol hasta shooters icónicos.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <img src="https://i.imgur.com/Y7WmXfG.jpg" alt="PS2 DualShock">
+    <div class="feature-content">
+      <h2>Mandos DualShock 2</h2>
+      <button onclick="toggleDesc(this)">Ver más</button>
+      <p class="desc">El mando DualShock 2 ofrecía vibración y sticks analógicos para una experiencia inmersiva.</p>
+    </div>
+  </div>
+</section>
+
+<div class="buy">
+  <h2>Compra tu PlayStation 2 ahora</h2>
+  <button onclick="alert('Sección de compra próximamente')">Comprar</button>
+</div>
+
+<footer>© 2025 PlayStation 2 - Página de ejemplo</footer>
+
+<script>
+function toggleDesc(btn){
+  const desc = btn.nextElementSibling;
+  if(desc.style.display === "block"){
+    desc.style.display = "none";
+    btn.textContent = "Ver más";
+  } else {
+    desc.style.display = "block";
+    btn.textContent = "Cerrar";
+  }
+}
+</script>
+
+</body>
+</html>

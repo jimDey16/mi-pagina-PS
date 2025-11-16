@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayStation 1</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+  body { background:#000;color:white;overflow-x:hidden; }
+
+  /* VIDEO DE FONDO */
+  .hero {
+    position:relative;width:100%;height:80vh;overflow:hidden;
+  }
+  .hero video {
+    position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;
+    z-index:-1;filter:brightness(0.6);
+  }
+  .hero .overlay {
+    position:relative;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;height:100%;text-align:center;padding:20px;background:rgba(0,0,0,0.3);
+  }
+  .hero .overlay h1 {font-size:55px;margin-bottom:20px;color:#00bcd4;text-shadow:2px 2px 8px black;}
+  .hero .overlay p {font-size:22px;max-width:900px;line-height:1.6;}
+
+  /* CARACTERÍSTICAS EN VERTICAL */
+  .features {
+    background:#111;padding:80px 20px;text-align:center;
+  }
+  .features h2 {
+    color:#00bcd4;margin-bottom:40px;font-size:38px;
+  }
+
+  .feature-list {
+    max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:30px;
+  }
+  .feature-item {
+    display:flex;align-items:center;gap:30px;background:#1e1e1e;padding:30px;border-radius:16px;
+    opacity:0;transform:translateX(-100px); /* estado inicial */
+    transition:background 0.3s, transform 0.8s ease, opacity 0.8s ease;
+  }
+  .feature-item.show { /* cuando entra en pantalla */
+    opacity:1;transform:translateX(0);
+  }
+  .feature-item:nth-child(even){
+    transform:translateX(100px);
+  }
+  .feature-item:nth-child(even).show{
+    transform:translateX(0);
+  }
+  .feature-item:hover {
+    background:#00bcd4;
+  }
+  .feature-img {
+    flex:0 0 150px;text-align:center;
+  }
+  .feature-img img {
+    width:150px;height:150px;object-fit:contain;
+  }
+  .feature-content {
+    flex:1;text-align:left;
+  }
+  .feature-content h3 {
+    margin-bottom:12px;color:#00bcd4;font-size:26px;
+  }
+  .feature-content button {
+    background:white;color:black;border:none;border-radius:6px;
+    padding:8px 14px;margin-bottom:10px;cursor:pointer;font-weight:bold;font-size:16px;
+  }
+  .feature-content button:hover {background:#ccc;}
+  .feature-desc {
+    display:none;font-size:16px;color:white;background:rgba(0,0,0,0.3);
+    padding:14px;border-radius:6px;line-height:1.6;
+  }
+
+  /* BOTÓN COMPRAR */
+  .buy-section {
+    text-align:center;padding:50px 20px;background:#000;
+  }
+  .buy-section button {
+    background:#00bcd4;color:white;border:none;padding:18px 40px;font-size:20px;
+    border-radius:10px;cursor:pointer;font-weight:bold;
+  }
+  .buy-section button:hover {background:#0097a7;}
+
+  /* FORMULARIO COMPRA */
+  .form-container {
+    display:none;max-width:600px;margin:40px auto;background:#1e1e1e;padding:30px;border-radius:16px;text-align:center;
+  }
+  .form-container input,
+  .form-container button {
+    width:100%;padding:12px;margin:10px 0;border-radius:6px;border:none;font-size:17px;
+  }
+  .form-container button {
+    background:#00bcd4;color:white;font-weight:bold;cursor:pointer;
+  }
+  .form-container button:hover {background:#0097a7;}
+  .factura {
+    background:#000;padding:25px;border-radius:12px;display:none;
+  }
+
+  @media(max-width:700px){
+    .feature-item {flex-direction:column;align-items:flex-start;}
+    .feature-img{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="ps1.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+  </video>
+  <div class="overlay">
+    <h1>PlayStation 1</h1>
+    <p>La consola que revolucionó la industria de los videojuegos en 1994, introduciendo gráficos 3D y experiencias inmersivas que marcaron a toda una generación de jugadores.</p>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS VERTICALES -->
+<section class="features">
+  <h2>Características Destacadas</h2>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-img">
+        <img src="https://i.imgur.com/4A6fZbL.png" alt="Gráficos 3D">
+      </div>
+      <div class="feature-content">
+        <h3>Gráficos 3D</h3>
+        <button onclick="toggleDesc(this)">Ver más</button>
+        <p class="feature-desc">La PS1 introdujo gráficos tridimensionales a los hogares, marcando un antes y un después en la industria. Gracias a su GPU dedicada podía generar mundos complejos y detallados que sorprendían a los jugadores de la época.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-img">
+        <img src="https://i.imgur.com/GGBZ7Fn.png" alt="CD-ROM">
+      </div>
+      <div class="feature-content">
+        <h3>CD-ROM</h3>
+        <button onclick="toggleDesc(this)">Ver más</button>
+        <p class="feature-desc">Los discos ópticos permitían más almacenamiento que los cartuchos tradicionales, con cinemáticas de mejor calidad, música en CD y juegos de mayor duración. Esto cambió la forma en que se diseñaban los títulos.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-img">
+        <img src="https://i.imgur.com/bv7G6e0.png" alt="Control DualShock">
+      </div>
+      <div class="feature-content">
+        <h3>Control DualShock</h3>
+        <button onclick="toggleDesc(this)">Ver más</button>
+        <p class="feature-desc">Uno de los primeros mandos con vibración y sticks analógicos, ofreciendo inmersión total. Este control se convirtió en estándar y sirvió como base para los controles modernos.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-img">
+        <img src="https://i.imgur.com/XZRpMoX.png" alt="Juegos Icónicos">
+      </div>
+      <div class="feature-content">
+        <h3>Juegos Icónicos</h3>
+        <button onclick="toggleDesc(this)">Ver más</button>
+        <p class="feature-desc">Final Fantasy VII, Metal Gear Solid, Crash Bandicoot y Resident Evil fueron solo algunos de los grandes títulos que catapultaron a la PS1 a ser líder de su generación.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-img">
+        <img src="https://i.imgur.com/zGrs8As.png" alt="Accesorios">
+      </div>
+      <div class="feature-content">
+        <h3>Accesorios y Expansiones</h3>
+        <button onclick="toggleDesc(this)">Ver más</button>
+        <p class="feature-desc">Desde tarjetas de memoria hasta adaptadores para multijugador, la PS1 ofreció accesorios que ampliaban la experiencia y permitían guardar partidas en cualquier momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTÓN COMPRAR -->
+<section class="buy-section">
+  <button onclick="mostrarFormulario()">Comprar PlayStation 1</button>
+</section>
+
+<!-- FORMULARIO DE COMPRA -->
+<div class="form-container" id="formCompra">
+  <h2>Compra PlayStation 1</h2>
+  <form id="compraForm">
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="tarjeta" placeholder="Número de tarjeta" required>
+    <button type="submit">Finalizar Compra</button>
+  </form>
+  <div class="factura" id="factura">
+    <h3>Factura de Compra</h3>
+    <p id="cliente"></p>
+    <p>Producto: PlayStation 1</p>
+    <p>Precio: $99.99</p>
+    <p>¡Gracias por tu compra!</p>
+    <button onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<script>
+function toggleDesc(btn){
+  const desc = btn.nextElementSibling;
+  if(desc.style.display==="block"){
+    desc.style.display="none";
+    btn.textContent="Ver más";
+  } else {
+    desc.style.display="block";
+    btn.textContent="Ocultar";
+  }
+}
+function mostrarFormulario(){
+  document.getElementById('formCompra').style.display='block';
+  window.scrollTo({top:document.getElementById('formCompra').offsetTop,behavior:'smooth'});
+}
+const form = document.getElementById('compraForm');
+const factura = document.getElementById('factura');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const nombre=document.getElementById('nombre').value;
+  const email=document.getElementById('email').value;
+  document.getElementById('cliente').textContent=`Cliente: ${nombre} (${email})`;
+  form.style.display='none';
+  factura.style.display='block';
+});
+function volver(){
+  factura.style.display='none';
+  form.style.display='block';
+  form.reset();
+}
+
+// ANIMACIÓN EN SCROLL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+document.querySelectorAll('.feature-item').forEach(item=>{
+  observer.observe(item);
+});
+</script>
+
+</body>
+</html>
